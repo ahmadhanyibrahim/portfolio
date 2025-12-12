@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ahmad — Portfolio Story</title>
+<meta name="description" content="Ahmad's work in healthtech, community education, and game development — told as a step‑by‑step story."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#070814;
+  --bg1:#0b0f22;
+  --card:#0f1633cc;
+  --card2:#0d122bd9;
+  --text:#e9ecff;
+  --muted:#b7bce2;
+  --muted2:#8f97c8;
+  --stroke:#22305a;
+  --accent:#7c4dff;
+  --accent2:#00d4ff;
+  --good:#41f2a3;
+  --warn:#ff7ad9;
+  --shadow: 0 20px 60px rgba(0,0,0,.55);
+  --r: 18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(124,77,255,.35), transparent 60%),
+    radial-gradient(800px 500px at 90% 25%, rgba(0,212,255,.22), transparent 55%),
+    radial-gradient(900px 700px at 40% 120%, rgba(255,122,217,.14), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  overflow-x:hidden;
+}
+a{color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:28px 18px 90px}
+.nav{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  position:sticky; top:0; z-index:50;
+  padding:12px 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(180deg, rgba(7,8,20,.75), rgba(7,8,20,.35));
+  border-bottom:1px solid rgba(34,48,90,.45);
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+}
+.badge{
+  width:42px; height:42px; border-radius:14px;
+  background: radial-gradient(circle at 30% 25%, rgba(255,122,217,.9), rgba(124,77,255,.65));
+  box-shadow: 0 12px 30px rgba(124,77,255,.35);
+}
+.brand h1{
+  margin:0;
+  font-size:15px;
+  letter-spacing:.2px;
+  font-weight:800;
+  line-height:1.1;
+}
+.brand small{display:block;color:var(--muted2);font-weight:600;font-size:12px;margin-top:2px}
+.nav .pill{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px;
+  border:1px solid rgba(34,48,90,.65);
+  background: rgba(15,22,51,.45);
+  border-radius:999px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+.pill span{color:var(--muted); font-size:13px; font-weight:600}
+.pill .dot{
+  width:10px;height:10px;border-radius:99px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 0 6px rgba(124,77,255,.12);
+}
+.hero{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:26px;
+  padding:26px 0 10px;
+}
+@media (max-width: 880px){
+  .hero{grid-template-columns:1fr;gap:16px}
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(15,22,51,.55);
+  border: 1px solid rgba(34,48,90,.7);
+  color:var(--muted);
+  font-weight:700;
+  font-size:12px;
+  width: fit-content;
+}
+.kicker b{color:var(--text);font-weight:800}
+.h-title{
+  margin:14px 0 8px;
+  font-size: clamp(40px, 6vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -1.3px;
+  font-weight: 900;
+}
+.h-title .grad{
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--warn));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color:transparent;
+}
+.lead{
+  margin:10px 0 18px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.7;
+  max-width: 62ch;
+}
+.ctaRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.btn{
+  border:0; cursor:pointer;
+  padding:12px 16px;
+  border-radius: 14px;
+  font-weight:800;
+  letter-spacing:.2px;
+  display:inline-flex; align-items:center; gap:10px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  user-select:none;
+}
+.btn:active{transform: translateY(1px)}
+.btnPrimary{
+  color:#070814;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 18px 50px rgba(0,212,255,.18), 0 18px 50px rgba(124,77,255,.22);
+}
+.btnPrimary:hover{transform: translateY(-1px)}
+.btnGhost{
+  color: var(--text);
+  background: rgba(15,22,51,.45);
+  border: 1px solid rgba(34,48,90,.75);
+}
+.btnGhost:hover{border-color: rgba(124,77,255,.6); transform: translateY(-1px)}
+.icon{
+  width:18px;height:18px;display:inline-block
+}
+.card{
+  background: rgba(15,22,51,.55);
+  border: 1px solid rgba(34,48,90,.7);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  position:relative;
+}
+.card::before{
+  content:"";
+  position:absolute; inset:-1px;
+  background: radial-gradient(500px 140px at 10% 0%, rgba(124,77,255,.25), transparent 65%),
+              radial-gradient(420px 160px at 90% 30%, rgba(0,212,255,.18), transparent 60%);
+  pointer-events:none;
+}
+.profile{
+  padding:18px;
+  display:grid;
+  grid-template-columns: 90px 1fr;
+  gap:14px;
+  align-items:center;
+}
+.avatar{
+  width:90px;height:90px;border-radius:26px; overflow:hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  background: rgba(0,0,0,.2);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.pmeta h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.2px}
+.pmeta p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  padding:7px 10px; border-radius:999px;
+  font-weight:800; font-size:12px;
+  color: var(--text);
+  border:1px solid rgba(34,48,90,.7);
+  background: rgba(13,18,43,.55);
+}
+.chip strong{color:var(--good)}
+.section{
+  margin-top:26px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:12px;
+}
+.tile{
+  grid-column: span 4;
+  min-height: 120px;
+  padding:14px;
+}
+@media (max-width: 980px){ .tile{grid-column: span 6} }
+@media (max-width: 640px){ .tile{grid-column: span 12} }
+
+.tile h3{margin:2px 0 6px;font-size:14px;font-weight:900;letter-spacing:-.15px}
+.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.tile .mini{
+  margin-top:10px;
+  display:flex; gap:10px; align-items:center;
+  color: var(--muted2);
+  font-size:12px; font-weight:800;
+}
+.mini .bar{
+  flex:1;
+  height:8px;
+  border-radius:999px;
+  background: rgba(255,255,255,.08);
+  overflow:hidden;
+  border:1px solid rgba(34,48,90,.55);
+}
+.mini .bar > span{
+  display:block; height:100%;
+  width: var(--w, 55%);
+  background: linear-gradient(90deg, rgba(124,77,255,.9), rgba(0,212,255,.85));
+}
+.footerNote{margin-top:26px;color:var(--muted2);font-size:12px;line-height:1.6}
+
+/* Modal story */
+.modal{
+  position:fixed; inset:0;
+  display:none;
+  align-items:center; justify-content:center;
+  padding:18px;
+  z-index:1000;
+}
+.modal.open{display:flex}
+.backdrop{
+  position:absolute; inset:0;
+  background: rgba(6,7,16,.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.sheet{
+  position:relative;
+  width:min(980px, 98vw);
+  max-height:min(86vh, 900px);
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  border-radius: 22px;
+  border:1px solid rgba(34,48,90,.75);
+  background: linear-gradient(180deg, rgba(12,14,30,.92), rgba(9,10,24,.88));
+  box-shadow: 0 30px 90px rgba(0,0,0,.7);
+  overflow:hidden;
+}
+.sheetHeader{
+  padding:14px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  border-bottom:1px solid rgba(34,48,90,.55);
+}
+.sheetHeader .left{
+  display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+.sheetHeader h3{
+  margin:0; font-size:14px; font-weight:900; letter-spacing:-.15px;
+}
+.sheetHeader .count{
+  color: var(--muted2);
+  font-weight:800;
+  font-size:12px;
+}
+.sheetHeader .x{
+  width:40px; height:40px; border-radius:14px;
+  display:grid; place-items:center;
+  border:1px solid rgba(34,48,90,.75);
+  background: rgba(13,18,43,.45);
+  cursor:pointer;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.sheetHeader .x:hover{transform: translateY(-1px); border-color: rgba(124,77,255,.6)}
+
+.sheetBody{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:0;
+  min-height: 320px;
+}
+@media (max-width: 880px){
+  .sheetBody{grid-template-columns:1fr}
+}
+.media{
+  padding:16px;
+  display:flex;
+}
+.mediaFrame{
+  width:100%;
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  overflow:hidden;
+  position:relative;
+  box-shadow: 0 16px 50px rgba(0,0,0,.35);
+}
+.mediaFrame img{
+  width:100%;
+  height:100%;
+  max-height: 420px;
+  object-fit: contain; /* no bad cropping */
+  background: rgba(0,0,0,.25);
+  display:block;
+}
+.caption{
+  padding:16px 18px 10px;
+  border-left:1px solid rgba(34,48,90,.55);
+}
+@media (max-width: 880px){ .caption{border-left:0;border-top:1px solid rgba(34,48,90,.55)} }
+.caption h2{
+  margin:0 0 6px;
+  font-size: 22px;
+  letter-spacing:-.6px;
+  font-weight: 900;
+}
+.caption .sub{
+  margin:0 0 12px;
+  color:var(--muted);
+  font-weight:700;
+  font-size:13px;
+  line-height:1.6;
+}
+.caption .desc{
+  margin:0 0 12px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.75;
+}
+.tagRow{display:flex; gap:8px; flex-wrap:wrap}
+.tag{
+  padding:7px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:12px;
+  border:1px solid rgba(34,48,90,.75);
+  background: rgba(13,18,43,.55);
+  color: var(--muted);
+}
+.tag.accent{
+  color:#061022;
+  background: linear-gradient(135deg, rgba(124,77,255,.95), rgba(0,212,255,.9));
+  border-color: transparent;
+}
+
+.sheetFooter{
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid rgba(34,48,90,.55);
+  background: rgba(10,12,28,.75);
+}
+.progress{
+  display:flex; align-items:center; gap:10px; min-width: 200px;
+}
+.track{
+  height:10px; flex:1; border-radius:999px;
+  border:1px solid rgba(34,48,90,.65);
+  background: rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.track > span{display:block;height:100%;width:0%;background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .35s ease}
+.progress .pct{font-size:12px;font-weight:900;color:var(--muted2)}
+.controls{display:flex; gap:10px; align-items:center}
+.ctrl{
+  padding:10px 12px;
+  border-radius: 14px;
+  border:1px solid rgba(34,48,90,.75);
+  background: rgba(13,18,43,.55);
+  color:var(--text);
+  font-weight:900;
+  cursor:pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.ctrl:hover{transform: translateY(-1px); border-color: rgba(124,77,255,.6)}
+.ctrl.primary{
+  border-color: transparent;
+  color:#070814;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+.ctrl:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.fadeIn{
+  animation: fadeIn .35s ease both;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform: translateY(10px) scale(.99)}
+  to{opacity:1; transform: translateY(0) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .fadeIn{animation:none}
+  .btn, .ctrl, .x{transition:none}
+  .track > span{transition:none}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="badge" aria-hidden="true"></div>
+        <div>
+          <h1>Ahmad Hani Ibrahim Elsayed Ahmed</h1>
+          <small>Healthtech • CS • Community Education • Game Design</small>
+        </div>
+      </div>
+      <div class="pill" title="Interactive story available">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Open the story</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="kicker"><b>Portfolio</b> • told as a guided story</div>
+        <div class="h-title">I build <span class="grad">tools</span> that turn <span class="grad">care</span> into action.</div>
+        <p class="lead">
+          This page is designed for admissions readers: quick context up front, then a click‑through journey
+          showing the actual artifacts behind my work (hardware prototype, PinkSentinel app/UI, workshops,
+          awards, and my indie game project).
+        </p>
+        <div class="ctaRow">
+          <button class="btn btnPrimary" id="openStoryBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7-11-7Z" fill="currentColor"/></svg>
+            Start the story
+          </button>
+          <a class="btn btnGhost" href="#gallery">
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z" stroke="currentColor" stroke-width="2"/><path d="M8 14l2-2 3 3 3-4 4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Jump to gallery
+          </a>
+        </div>
+        <div class="footerNote">
+          Tip: if you’re viewing this from a phone, tap “Start the story” and use the <b>Next</b> button at the bottom of the pop‑up.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="profile">
+          <div class="avatar">
+            <img src="images/portrait.jpg" alt="Portrait" />
+          </div>
+          <div class="pmeta">
+            <h2>Quick snapshot</h2>
+            <p>
+              Student builder focused on early detection + STEM access. I combine sensor hardware, AI/ML visualization,
+              and product design — then make it real through workshops, mentorship, and community implementation.
+            </p>
+            <div class="pchips">
+              <span class="chip"><strong>100+</strong> women reached</span>
+              <span class="chip">8+ workshops</span>
+              <span class="chip">Hardware + App</span>
+              <span class="chip">Indie game studio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid">
+        <div class="card tile" style="grid-column: span 6;">
+          <h3>What you’ll see in the story</h3>
+          <p>Real screenshots + photos, each with context: the problem, what I built, what changed, and what I learned.</p>
+          <div class="mini">
+            <span>Clarity</span><div class="bar" style="--w:85%"><span></span></div><span>impact</span>
+          </div>
+        </div>
+        <div class="card tile" style="grid-column: span 3;">
+          <h3>Theme</h3>
+          <p>Care → engineering → access.</p>
+          <div class="mini">
+            <span>story</span><div class="bar" style="--w:68%"><span></span></div><span>signal</span>
+          </div>
+        </div>
+        <div class="card tile" style="grid-column: span 3;">
+          <h3>Format</h3>
+          <p>One pop‑up. Bottom controls. No scrolling to click Next.</p>
+          <div class="mini">
+            <span>flow</span><div class="bar" style="--w:92%"><span></span></div><span>smooth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallback Gallery (always visible) -->
+    <section class="section" id="gallery">
+      <div class="card" style="padding:18px">
+        <h2 style="margin:0 0 10px;font-size:20px;font-weight:900;letter-spacing:-.4px">Gallery (all images)</h2>
+        <p style="margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:13px">
+          Everything in one place. Click any image to open it in a new tab if needed.
+        </p>
+        <div id="galleryGrid" style="display:grid;grid-template-columns:repeat(12,1fr);gap:10px"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Story Modal -->
+  <div class="modal" id="storyModal" aria-hidden="true">
+    <div class="backdrop" id="closeStoryBackdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheetHeader">
+        <div class="left">
+          <h3 id="modalTitle">Story Mode</h3>
+          <span class="count" id="modalCounter">1 / 1</span>
+        </div>
+        <button class="x" id="closeStoryBtn" aria-label="Close story">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="sheetBody">
+        <div class="media">
+          <div class="mediaFrame fadeIn" id="mediaFrame">
+            <img id="stepImage" src="" alt="" />
+          </div>
+        </div>
+        <div class="caption">
+          <h2 id="stepTitle">Title</h2>
+          <p class="sub" id="stepSub">Subtitle</p>
+          <p class="desc" id="stepDesc">Description</p>
+          <div class="tagRow" id="tagRow"></div>
+        </div>
+      </div>
+
+      <div class="sheetFooter">
+        <div class="progress" aria-hidden="true">
+          <div class="track"><span id="progressBar"></span></div>
+          <div class="pct" id="progressText">0%</div>
+        </div>
+        <div class="controls">
+          <button class="ctrl" id="prevBtn">Back</button>
+          <button class="ctrl primary" id="nextBtn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/** Step data — keep labels accurate and images matched. */
+const STEPS = [
+  {
+    key:"portrait",
+    title:"Origins & Motivation",
+    sub:"Turning loss into purpose",
+    img:"images/portrait.jpg",
+    alt:"Portrait photo",
+    tags:["identity","resilience","why"],
+    desc:"A personal promise became a project: build strength by building tools that help others — especially when time and access decide outcomes."
+  },
+  {
+    key:"prototype_inside",
+    title:"Prototyping the Device",
+    sub:"Sensor hardware, assembled and iterated",
+    img:"images/prototype_inside.jpg",
+    alt:"Prototype components and wiring",
+    tags:["hardware","iteration","systems"],
+    desc:"Early versions were messy on the outside but honest on the inside: sensors, wiring, and constant troubleshooting to make readings stable and repeatable."
+  },
+  {
+    key:"prototype_side",
+    title:"Prototype Form Factor",
+    sub:"Packaging + usability constraints",
+    img:"images/prototype_side.jpg",
+    alt:"Prototype side view",
+    tags:["engineering","constraints","design"],
+    desc:"Beyond getting signals, the challenge was making the device usable: durable housing, reliable connections, and a form that could be handled safely."
+  },
+  {
+    key:"pinksentinel_signin",
+    title:"PinkSentinel App — Authentication",
+    sub:"Product design for trust + ease",
+    img:"images/pinksentinel_signin.jpg",
+    alt:"PinkSentinel sign in screen",
+    tags:["ui/ux","mobile","access"],
+    desc:"A screening tool only matters if people can actually use it. I designed simple flows (sign‑in, onboarding) with clarity and accessibility in mind."
+  },
+  {
+    key:"pinksentinel_welcome",
+    title:"PinkSentinel — Home Screen",
+    sub:"Turning readings into understandable feedback",
+    img:"images/pinksentinel_welcome.jpg",
+    alt:"PinkSentinel welcome screen",
+    tags:["ux","human-centered","clarity"],
+    desc:"The app focuses on “what does this mean?” — translating sensor outputs into something a user can interpret and act on, not just raw numbers."
+  },
+  {
+    key:"pinktooth_bluetooth",
+    title:"Pink-Tooth: Device Connection",
+    sub:"Bluetooth pairing + reliability",
+    img:"images/pinktooth_bluetooth.jpg",
+    alt:"Bluetooth connection screen",
+    tags:["bluetooth","reliability","integration"],
+    desc:"Hardware + software integration is where most projects break. I built connection flows to reduce friction and ensure readings can be captured consistently."
+  },
+  {
+    key:"pinktooth_instructions",
+    title:"Guided Instructions",
+    sub:"Confidence through step-by-step guidance",
+    img:"images/pinktooth_instructions.jpg",
+    alt:"Instruction screen",
+    tags:["education","usability","trust"],
+    desc:"When users feel unsure, adoption collapses. Clear instructions and reassurance are as important as the model itself."
+  },
+  {
+    key:"pinksentinel_profile",
+    title:"Profile & Support",
+    sub:"A real product needs support paths",
+    img:"images/pinksentinel_profile.jpg",
+    alt:"Profile screen",
+    tags:["product","support","details"],
+    desc:"I added pathways for updates, support, and access to the website — small features that make a tool feel dependable and complete."
+  },
+  {
+    key:"pinksentinel_chats",
+    title:"In-app Chat / Communication",
+    sub:"Reducing anxiety and confusion",
+    img:"images/pinksentinel_chats.jpg",
+    alt:"Chat contacts screen",
+    tags:["support","communication","care"],
+    desc:"Users don’t just need results — they need reassurance and answers. Communication features help bridge the gap between data and next steps."
+  },
+  {
+    key:"website_chatbot",
+    title:"Breast Cancer Project Website",
+    sub:"Information hub + AI Q&A",
+    img:"images/website_chatbot.jpg",
+    alt:"Website chatbot page",
+    tags:["web","education","ai"],
+    desc:"To expand reach beyond the app, I built a simple website with an AI Q&A component to make breast health information searchable and approachable."
+  },
+  {
+    key:"ama_games",
+    title:"AMA Games — Learning Through Play",
+    sub:"My indie game work (pixel-art scene)",
+    img:"images/ama_games_pixelart.jpg",
+    alt:"Pixel art game screenshot",
+    tags:["game dev","storytelling","learning"],
+    desc:"Game design trains the same muscles as engineering: iteration, debugging, and empathy for the user. I build story-driven puzzles that teach logic and resilience."
+  },
+  {
+    key:"workshop_instructor_pink",
+    title:"Community Workshops",
+    sub:"Teaching breast self-exams + app use",
+    img:"images/workshop_instructor_pink.jpg",
+    alt:"Workshop photo with presenter wearing pink",
+    tags:["leadership","outreach","health access"],
+    desc:"Workshops turned the project from “prototype” into responsibility — helping women learn self‑exams and how to navigate the app confidently."
+  },
+  {
+    key:"workshop_talk",
+    title:"Presenting & Explaining",
+    sub:"Making technical work understandable",
+    img:"images/workshop_talk.jpg",
+    alt:"Speaking to audience",
+    tags:["communication","teaching","impact"],
+    desc:"Explaining the ‘why’ and ‘how’ to real people sharpened my design: every confusing question became a feature I needed to improve."
+  },
+  {
+    key:"workshop_audience",
+    title:"Listening to the Audience",
+    sub:"Feedback-driven iteration",
+    img:"images/workshop_audience.jpg",
+    alt:"Audience in workshop",
+    tags:["feedback","iteration","community"],
+    desc:"Seeing who shows up — and what they struggle with — is the fastest way to discover what matters. This feedback loop shaped the product."
+  },
+  {
+    key:"award_ceremony",
+    title:"Recognition & Momentum",
+    sub:"Awards as fuel, not the finish line",
+    img:"images/award_ceremony.jpg",
+    alt:"Holding certificate with officials",
+    tags:["recognition","validation","drive"],
+    desc:"Recognition mattered because it created momentum — more visibility, more credibility, and more responsibility to keep improving."
+  },
+  {
+    key:"certificate_greenhoodie",
+    title:"Certificate Moment",
+    sub:"Proof of work, earned publicly",
+    img:"images/certificate_greenhoodie.jpg",
+    alt:"Certificate photo in green hoodie",
+    tags:["milestone","grit","progress"],
+    desc:"A small milestone, but a meaningful one: it marks the hours of trial-and-error that don’t show up in the final polished demo."
+  },
+  {
+    key:"check_pink_logo",
+    title:"Check Pink, Check Yourself",
+    sub:"Nonprofit outreach identity",
+    img:"images/check_pink_logo.jpg",
+    alt:"Check Pink logo",
+    tags:["nonprofit","education","access"],
+    desc:"We built a nonprofit outreach layer because technology alone isn’t enough — access happens when people feel informed and supported."
+  },
+  {
+    key:"pitching_to_judges",
+    title:"Pitching & Defending the Work",
+    sub:"Technical depth + clarity under pressure",
+    img:"images/pitching_to_judges.jpg",
+    alt:"Pitching to judges",
+    tags:["pitch","research","clarity"],
+    desc:"Explaining the project to judges forced me to be precise: what problem, why this approach, and how the design choices affect real users."
+  },
+  {
+    key:"poster_presentation_solo",
+    title:"Poster Presentation",
+    sub:"Research communication in a nutshell",
+    img:"images/poster_presentation_solo.jpg",
+    alt:"Standing with poster",
+    tags:["research","communication","evidence"],
+    desc:"A poster is a compressed story: motivation, method, results, and limitations — delivered clearly to people who will challenge every assumption."
+  },
+  {
+    key:"poster_presentation_team",
+    title:"Team Presentation",
+    sub:"Building with others",
+    img:"images/poster_presentation_team.jpg",
+    alt:"Group photo near poster",
+    tags:["collaboration","execution","teamwork"],
+    desc:"The work improved because it wasn’t solo — design discussions, hard feedback, and dividing tasks turned ideas into deliverables."
+  },
+  {
+    key:"usaid_stem_conference",
+    title:"Ministry of Education / USAID Conference",
+    sub:"STEM systems, policy, and national conversations",
+    img:"images/usaid_stem_conference_banner.jpg",
+    alt:"Conference banner and formal photo",
+    tags:["policy","STEM","representation"],
+    desc:"Attending national-level STEM conversations showed me how projects scale: partnerships, infrastructure, and the systems that shape opportunity."
+  },
+  {
+    key:"ministry_conference_group",
+    title:"With STEM Leadership",
+    sub:"Standing with STEM schools coordination + former minister",
+    img:"images/ministry_conference_group.jpg",
+    alt:"Group photo at conference",
+    tags:["leadership","community","visibility"],
+    desc:"A reminder that impact isn’t just invention — it’s also representation and the ability to connect work to institutions that can amplify it."
+  },
+  {
+    key:"stem_result_screenshot",
+    title:"STEM School Selection",
+    sub:"Merit-based entry into a rigorous environment",
+    img:"images/stem_result_screenshot.jpg",
+    alt:"STEM result screenshot",
+    tags:["academics","selection","rigor"],
+    desc:"A milestone that shaped my trajectory: entering a demanding STEM environment that pushed me toward research, building, and public presentation."
+  },
+  {
+    key:"youtube_math_video",
+    title:"Teaching Online",
+    sub:"Explaining math step-by-step",
+    img:"images/youtube_math_video.png",
+    alt:"YouTube math video screenshot",
+    tags:["teaching","communication","consistency"],
+    desc:"Teaching is my stress-test for understanding: if I can explain it clearly, I actually know it. This mindset also improves my engineering."
+  }
+];
+
+function $(id){return document.getElementById(id);}
+const modal = $("storyModal");
+const openBtn = $("openStoryBtn");
+const closeBtn = $("closeStoryBtn");
+const closeBackdrop = $("closeStoryBackdrop");
+
+const stepImage = $("stepImage");
+const stepTitle = $("stepTitle");
+const stepSub = $("stepSub");
+const stepDesc = $("stepDesc");
+const tagRow = $("tagRow");
+const prevBtn = $("prevBtn");
+const nextBtn = $("nextBtn");
+const modalCounter = $("modalCounter");
+const progressBar = $("progressBar");
+const progressText = $("progressText");
+const mediaFrame = $("mediaFrame");
+
+let idx = 0;
+
+function render(i){
+  const s = STEPS[i];
+  // media
+  stepImage.src = s.img;
+  stepImage.alt = s.alt || s.title;
+  // copy
+  stepTitle.textContent = s.title;
+  stepSub.textContent = s.sub;
+  stepDesc.textContent = s.desc;
+  // tags
+  tagRow.innerHTML = "";
+  (s.tags||[]).forEach((t, j)=>{
+    const span = document.createElement("span");
+    span.className = "tag" + (j===0 ? " accent":"");
+    span.textContent = t;
+    tagRow.appendChild(span);
+  });
+  // counter + progress
+  modalCounter.textContent = (i+1) + " / " + STEPS.length;
+  const pct = Math.round(((i+1)/STEPS.length)*100);
+  progressBar.style.width = pct + "%";
+  progressText.textContent = pct + "%";
+  // buttons
+  prevBtn.disabled = i===0;
+  nextBtn.textContent = (i===STEPS.length-1) ? "Finish" : "Next";
+  // animate frame
+  mediaFrame.classList.remove("fadeIn");
+  void mediaFrame.offsetWidth;
+  mediaFrame.classList.add("fadeIn");
+}
+
+function openStory(){
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  idx = 0;
+  render(idx);
+  document.body.style.overflow = "hidden";
+}
+function closeStory(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+}
+
+openBtn.addEventListener("click", openStory);
+closeBtn.addEventListener("click", closeStory);
+closeBackdrop.addEventListener("click", closeStory);
+
+prevBtn.addEventListener("click", ()=>{
+  if(idx>0){ idx--; render(idx); }
+});
+nextBtn.addEventListener("click", ()=>{
+  if(idx < STEPS.length-1){ idx++; render(idx); }
+  else{ closeStory(); }
+});
+
+window.addEventListener("keydown", (e)=>{
+  if(!modal.classList.contains("open")) return;
+  if(e.key==="Escape") closeStory();
+  if(e.key==="ArrowRight") nextBtn.click();
+  if(e.key==="ArrowLeft") prevBtn.click();
+});
+
+// Build the always-visible gallery (accurate labels).
+const g = $("galleryGrid");
+function buildGallery(){
+  STEPS.forEach(s=>{
+    const card = document.createElement("a");
+    card.href = s.img;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.style.gridColumn = "span 4";
+    card.style.textDecoration = "none";
+    card.className = "card";
+    card.style.overflow = "hidden";
+    card.style.minHeight = "210px";
+    card.style.display = "grid";
+    card.style.gridTemplateRows = "150px 1fr";
+    const top = document.createElement("div");
+    top.style.background = "rgba(0,0,0,.25)";
+    top.style.borderBottom = "1px solid rgba(34,48,90,.55)";
+    const img = document.createElement("img");
+    img.src = s.img;
+    img.alt = s.alt || s.title;
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "contain"; // avoid bad cropping
+    img.style.display = "block";
+    top.appendChild(img);
+
+    const bottom = document.createElement("div");
+    bottom.style.padding = "12px";
+    const t = document.createElement("div");
+    t.textContent = s.title;
+    t.style.fontWeight = "900";
+    t.style.letterSpacing = "-.2px";
+    t.style.fontSize = "13px";
+    const d = document.createElement("div");
+    d.textContent = s.sub;
+    d.style.marginTop = "6px";
+    d.style.color = "var(--muted)";
+    d.style.fontSize = "12px";
+    d.style.lineHeight = "1.5";
+    bottom.appendChild(t);
+    bottom.appendChild(d);
+
+    card.appendChild(top);
+    card.appendChild(bottom);
+    g.appendChild(card);
+  });
+
+  // responsive columns
+  function reflow(){
+    const w = window.innerWidth;
+    [...g.children].forEach(el=>{
+      if(w<640) el.style.gridColumn="span 12";
+      else if(w<980) el.style.gridColumn="span 6";
+      else el.style.gridColumn="span 4";
+    });
+  }
+  reflow();
+  window.addEventListener("resize", reflow);
+}
+buildGallery();
+</script>
+</body>
+</html>
